@@ -13,16 +13,21 @@ import BlogPage from './pages/BlogPage';
 import SitemapPage from './pages/SitemapPage';
 import { AboutPage, ContactPage, PrivacyPage, TermsPage, DisclaimerPage } from './pages/StaticPages';
 
+import ScrollToTop from './components/ScrollToTop';
+import ScriptInjector from './components/ScriptInjector';
+
 const App: React.FC = () => {
   return (
     <AuthProvider>
       <BrowserRouter>
+        <ScrollToTop />
+        <ScriptInjector />
         <Routes>
           <Route path="/" element={<Navigate to="/az" replace />} />
-          
+
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/login" element={<LoginPage />} />
-          
+
           <Route path="/az" element={<HomePage lang="az" />} />
           <Route path="/az/categories" element={<AllCategoriesPage lang="az" />} />
           <Route path="/az/category/:slug" element={<CategoryPage lang="az" />} />
@@ -35,7 +40,7 @@ const App: React.FC = () => {
           <Route path="/az/terms" element={<TermsPage lang="az" />} />
           <Route path="/az/disclaimer" element={<DisclaimerPage lang="az" />} />
           <Route path="/az/sitemap" element={<SitemapPage />} />
-          
+
           <Route path="/ru" element={<HomePage lang="ru" />} />
           <Route path="/ru/categories" element={<AllCategoriesPage lang="ru" />} />
           <Route path="/ru/category/:slug" element={<CategoryPage lang="ru" />} />
